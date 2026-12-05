@@ -92,6 +92,11 @@
  "/" #'projectile-replace
  "?" #'projectile-replace-regexp)
 
+(map! :after org
+      :map org-mode-map
+      :localleader
+      :desc "Emphasize" "E" #'org-emphasize)
+
 ;; https://github.com/doomelpa/code-review
 (add-hook 'code-review-mode-hook
           (lambda ()
@@ -140,3 +145,18 @@
 (global-hl-line-mode -1)
 (add-hook! '(prog-mode-hook text-mode-hook conf-mode-hook special-mode-hook)
            #'hl-line-mode)
+
+(after! eglot
+  (setq-default eglot-workspace-configuration
+                '(:rust-analyzer
+                  (:cargo
+                   (:targetDir t
+                    :extraEnv
+                    (:CARGO_TARGET_DIR "target/rust-analyzer"))))))
+(add-hook 'eglot-managed-mode-hook
+          (lambda () (eglot-inlay-hints-mode -1)))
+
+;; i am not sure if this is being used.
+;; see https://github.com/doomemacs/core/issues/6246
+(setq ispell-dictionary "en"
+      ispell-personal-dictionary (expand-file-name "~/.aspell.en.pws"))
