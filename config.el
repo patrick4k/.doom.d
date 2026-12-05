@@ -160,3 +160,9 @@
 ;; see https://github.com/doomemacs/core/issues/6246
 (setq ispell-dictionary "en"
       ispell-personal-dictionary (expand-file-name "~/.aspell.en.pws"))
+
+(after! dirvish
+  (setq dirvish-hide-details t))
+
+(after! dirvish
+  (add-hook 'dirvish-setup-hook #'display-line-numbers-mode))
