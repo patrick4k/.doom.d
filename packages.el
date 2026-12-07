@@ -53,6 +53,9 @@
 ;; (unpin! t)
 (package! evil-tutor)
 
+;; Disable annoying popup buffer
+(package! flymake-popon :disable t)
+
 (package! code-review
   :recipe (:host github
            :repo "doomelpa/code-review"
