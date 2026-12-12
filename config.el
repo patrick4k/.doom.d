@@ -166,3 +166,5 @@
 
 (after! dirvish
   (add-hook 'dirvish-setup-hook #'display-line-numbers-mode))
+
+(setq magit-status-show-untracked-files 'all)
